@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GBGS Tournament Registration</title>
+    <style>
+        /* Modern Minimalist Dark Design */
+        :root {
+            --bg-color: #0b0e14;
+            --card-bg: #161b22;
+            --accent-color: #58a6ff;
+            --text-main: #ffffff;
+            --text-sub: #8b949e;
+            --input-bg: #0d1117;
+            --border-color: #30363d;
+        }
+
+        /* Light Mode Colors */
+        .light-mode {
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --accent-color: #007bff;
+            --text-main: #1c1e21;
+            --text-sub: #606770;
+            --input-bg: #f5f6f7;
+            --border-color: #dddfe2;
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: background 0.3s;
+        }
+
+        /* Mode Toggle Button */
+        .theme-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+        }
+
+        .theme-switch button {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8em;
+        }
+
+        .container { 
+            max-width: 480px; 
+            width: 100%;
+            background: var(--card-bg); 
+            padding: 35px; 
+            border-radius: 16px; 
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-top: 40px;
+        }
+
+        h1 { 
+            font-size: 1.8em;
+            text-align: center;
+            margin: 5px 0;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-size: 0.85em; 
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+        
+        input[type="text"], input[type="tel"], input[type="file"] { 
+            width: 100%; padding: 12px 16px; border-radius: 8px;
+            background: var(--input-bg); 
+            border: 1px solid var(--border-color);
+            color: var(--text-main); outline: none; 
+            transition: all 0.2s ease-in-out;
+            box-sizing: border-box;
+        }
+        
+        input:focus { 
+            border-color: var(--accent-color); 
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
+        }
+
+        /* Rank Button Styles */
+        .rank-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .rank-btn {
+            padding: 6px 12px;
+            font-size: 0.75em;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .rank-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .player-ids { 
+            margin-top: 30px; 
+            padding: 20px; 
+            background: rgba(0,0,0,0.05); 
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .player-ids h3 {
+            font-size: 0.9em;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 1.5px;
+        }
+
+        /* Payment Info Section */
+        .payment-info {
+            background: rgba(88, 166, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+        .pay-box { margin-bottom: 12px; font-size: 0.9em; }
+        .pay-box strong { color: var(--accent-color); }
+        .copy-tag { 
+            font-size: 0.75em; 
+            color: var(--accent-color); 
+            cursor: pointer; 
+            margin-left: 5px; 
+            text-decoration: underline;
+        }
+
+        #submitBtn { 
+            width: 100%; padding: 14px; border: none; border-radius: 8px;
+            background: var(--accent-color);
+            color: #ffffff; font-size: 1em; font-weight: 600; cursor: pointer;
+            transition: opacity 0.2s;
+            margin-top: 20px;
+        }
+
+        #submitBtn:hover { opacity: 0.9; }
+        #submitBtn:disabled { background: var(--border-color); cursor: not-allowed; }
+
+        /* Rules Modal Styling with Red Glow Shadow */
+        #rulesModal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex; align-items: center; justify-content: center; z-index: 2000;
+        }
+        .modal-content {
+            background: var(--card-bg); padding: 30px; width: 85%; max-width: 400px;
+            border-radius: 12px; position: relative; border: 1px solid #ff4d4d;
+            box-shadow: 0 0 25px 5px rgba(255, 77, 77, 0.6);
+        }
+        .close-btn {
+            position: absolute; top: 15px; right: 20px; font-size: 24px;
+            cursor: pointer; color: var(--text-sub);
+        }
+        .close-btn:hover { color: #fff; }
+        .modal-content h3 { font-size: 1.2em; margin-top: 0; margin-bottom: 20px; color: var(--text-main); }
+        .modal-content ul { padding-left: 0; list-style: none; }
+        .modal-content ul li { 
+            margin-bottom: 12px; font-size: 0.9em; color: var(--text-sub); 
+            display: flex; align-items: flex-start;
+        }
+        .modal-content ul li::before { content: "•"; color: var(--accent-color); margin-right: 10px; font-weight: bold; }
+
+        .checkbox-container {
+            display: flex; align-items: center; color: var(--text-sub); font-size: 0.85em; cursor: pointer;
+        }
+        input[type="checkbox"] { margin-right: 10px; accent-color: var(--accent-color); }
+    </style>
+</head>
+<body>
+
+<div class="theme-switch">
+    <button onclick="toggleTheme()" id="themeBtn">☀️ Light Mode</button>
+</div>
+
+<div id="rulesModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h3>📜 Tournament စည်းမျဉ်းစည်းကမ်းများ</h3>
+        <ul>
+            <li>Register တင်ထားတဲ့ account နဲ့ပဲ ဝင်ရမည်။</li>
+            <li>Cheat / Map Hack / Third-party app မသုံးရ။</li>
+            <li>ပွဲစချိန်နောက်ကျ ၁၀ မိနစ်ကျော်လျှင် Auto Lose။</li>
+            <li>Disconnect ဖြစ်ပါက ၅ မိနစ်ကျော်လျှင် Remake မပေးပါ။</li>
+            <li>Organizer ဆုံးဖြတ်ချက်သည် အတည်ဖြစ်သည်။</li>
+            <li>Screenshot Evidence မတင်နိုင်ပါက Result မလက်ခံပါ။</li>
+        </ul>
+        <p style="text-align: center; color: var(--text-sub); font-size: 0.75em; margin-top: 20px;">[ X ] ကိုနှိပ်ပြီး ပိတ်ပါ</p>
+    </div>
+</div>
+
+<div class="container">
+    <h1></h1>
+    <h1>ပြိုင်ပွဲဝင်ရန် စာရင်းသွင်းပါ</h1>
+    
+    <form id="regForm">
+        <div class="form-group">
+            <label>Team Name ထည့်ရေးပါ</label>
+            <input type="text" id="teamName" placeholder="အဖွဲ့အမည်" required>
+        </div>
+
+        <div class="form-group">
+            <label>Team Leader Telegram User ထည့်ပါ</label>
+            <input type="text" id="tgUser" placeholder="@username" required>
+        </div>
+
+        <div class="form-group">
+            <label>Team Leader Phone Number ထည့်ပါ</label>
+            <input type="tel" id="phone" placeholder="09xxxxxxxxx" required>
+        </div>
+
+        <div class="form-group">
+            <label>လက်ရှိ Rank အမျိုးအစားကို ရွေးပါ</label>
+            <div class="rank-buttons">
+                <button type="button" class="rank-btn" onclick="selectRank('Epic')">Epic</button>
+                <button type="button" class="rank-btn" onclick="selectRank('Legend')">Legend</button>
+                <button type="button" class="rank-btn" onclick="selectRank('Mythic')">Mythic</button>
+                <button type="button" class="rank-btn" onclick="selectRank('Mythical Honor')">Honor</button>
+                <button type="button" class="rank-btn" onclick="selectRank('Mythical Glory')">Glory</button>
+                <button type="button" class="rank-btn" onclick="selectRank('Mythical Immortal')">Immortal</button>
+            </div>
+            <label>Highest Rank</label>
+            <input type="text" id="highRank" placeholder="Rank အမြင့်ဆုံး" required>
+        </div>
+
+        <div class="player-ids">
+            <h3>🎮 Player ID များကို ဖြည့်ပါ</h3>
+            <div class="form-group"><input type="text" class="p-id" placeholder="Player 1 ID" required></div>
+            <div class="form-group"><input type="text" class="p-id" placeholder="Player 2 ID" required></div>
+            <div class="form-group"><input type="text" class="p-id" placeholder="Player 3 ID" required></div>
+            <div class="form-group"><input type="text" class="p-id" placeholder="Player 4 ID" required></div>
+            <div class="form-group"><input type="text" class="p-id" placeholder="Player 5 ID" required></div>
+        </div>
+
+        <div class="payment-info" style="margin-top: 25px;">
+            <label style="color: var(--accent-color); font-weight: 700; margin-bottom: 12px;">💸 Payment Information</label>
+            
+            <div class="pay-box">
+                𝙆𝙥𝙖𝙮 - <strong id="kpayNum">09262967514</strong> <span class="copy-tag" onclick="copyText('09262967514')">copy</span><br>
+                𝙉𝙖𝙢𝙚 - 𝙎𝙪 𝙎𝙪 𝙆𝙮𝙞
+            </div>
+
+            <div class="pay-box">
+                𝙒𝙖𝙫𝙚 - <strong id="waveNum">09883174701</strong> <span class="copy-tag" onclick="copyText('09883174701')">copy</span><br>
+                𝙉𝙖𝙢𝙚 - 𝙎𝙪 𝙎𝙪 𝙆𝙮𝙞
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Payment Screenshot (ငွေလွှဲပြေစာ)</label>
+            <input type="file" id="screenshot" accept="image/*">
+        </div>
+
+        <div class="form-group">
+            <label class="checkbox-container">
+                <input type="checkbox" id="paid"> 
+                လူတွေ့ငွေချေပြီးပါက ☑အမှန်​ခြစ်ကို နှိပ်ပိး စာရင်းသွင်းပါ)
+            </label>
+        </div>
+
+        <button type="submit" id="submitBtn">စာရင်းသွင်းမည်</button>
+    </form>
+</div>
+
+<script>
+    function closeModal() {
+        document.getElementById('rulesModal').style.display = 'none';
+    }
+
+    function toggleTheme() {
+        const body = document.body;
+        const btn = document.getElementById('themeBtn');
+        body.classList.toggle('light-mode');
+        
+        if(body.classList.contains('light-mode')) {
+            btn.innerText = "🌑 Dark Mode";
+        } else {
+            btn.innerText = "☀️ Light Mode";
+        }
+    }
+
+    function selectRank(rank) {
+        document.getElementById('highRank').value = rank;
+    }
+
+    // Copy Function
+    function copyText(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert("Phone number copied: " + text);
+        });
+    }
+
+    // Bot Configuration
+    const botToken = "7858270766:AAETCC1W6mIneY7-lhcrDvaNdcwaoRHcfEE";
+    const chatId = "7592705124";
+
+    document.getElementById('regForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const btn = document.getElementById('submitBtn');
+        const originalText = btn.innerText;
+        btn.innerText = "ခေတ္တစောင့်ပါ...";
+        btn.disabled = true;
+
+        const teamName = document.getElementById('teamName').value;
+        const tgUser = document.getElementById('tgUser').value;
+        const phone = document.getElementById('phone').value;
+        const rank = document.getElementById('highRank').value;
+        const isPaid = document.getElementById('paid').checked ? "✅ Paid" : "📁 Screenshot Attached";
+        
+        let playerIds = "";
+        document.querySelectorAll('.p-id').forEach((input, index) => {
+            if(input.value) playerIds += `• P${index+1}: ${input.value}\n`;
+        });
+
+        const message = `🏆 *NEW REGISTRATION* 🏆\n\n` +
+                        `*Team:* ${teamName}\n` +
+                        `*Leader:* ${tgUser}\n` +
+                        `*Phone:* ${phone}\n` +
+                        `*Rank:* ${rank}\n` +
+                        `*Status:* ${isPaid}\n\n` +
+                        `*Player IDs:*\n${playerIds}`;
+
+        const fileInput = document.getElementById('screenshot');
+        
+        if (fileInput.files.length > 0) {
+            const formData = new FormData();
+            formData.append('chat_id', chatId);
+            formData.append('caption', message);
+            formData.append('parse_mode', 'Markdown');
+            formData.append('photo', fileInput.files[0]);
+
+            fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`, {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.ok) {
+                    alert("စာရင်းသွင်းခြင်း အောင်မြင်ပါသည်။");
+                    location.reload();
+                } else {
+                    alert("Error: ပုံတင်ရာတွင် အဆင်မပြေပါ။");
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                }
+            });
+        } else {
+            fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    chat_id: chatId, 
+                    text: message,
+                    parse_mode: 'Markdown'
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert("စာရင်းသွင်းခြင်း အောင်မြင်ပါသည်။");
+                location.reload();
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
